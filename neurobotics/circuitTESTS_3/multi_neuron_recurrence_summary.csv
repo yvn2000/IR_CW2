@@ -1,0 +1,17 @@
+architecture,condition,trials,activated_trials,persistent_trials,continuous_retention_trials,minimum_persistent_weight,maximum_network_rate,mean_persistent_neuron_rate,mean_persistent_network_rate,mean_simultaneous_activity_pct,maximum_retention_duration
+A_self_recurrent,no_activation,26,0,0,0,nan,0.0,nan,nan,nan,0.0
+A_self_recurrent,subthreshold,26,0,0,0,nan,0.0,nan,nan,nan,0.0
+A_self_recurrent,single_neuron,26,26,7,7,3.125,31.25,31.25,31.25,0.0,32.0
+A_self_recurrent,all_neurons,26,26,7,7,3.125,31.25,31.25,31.25,0.0,32.0
+B_two_neuron_loop,no_activation,26,0,0,0,nan,0.0,nan,nan,nan,0.0
+B_two_neuron_loop,subthreshold,26,0,0,0,nan,0.0,nan,nan,nan,0.0
+B_two_neuron_loop,single_neuron,26,26,7,7,3.125,31.25,15.625,31.25,0.0,32.0
+B_two_neuron_loop,all_neurons,26,26,7,7,3.125,62.5,31.25,62.5,100.0,32.0
+C_three_neuron_ring,no_activation,26,0,0,0,nan,0.0,nan,nan,nan,0.0
+C_three_neuron_ring,subthreshold,26,0,0,0,nan,0.0,nan,nan,nan,0.0
+C_three_neuron_ring,single_neuron,26,26,7,7,3.125,31.250000000000004,10.41666666666667,31.250000000000004,0.0,32.0
+C_three_neuron_ring,all_neurons,26,26,7,7,3.125,93.75,31.25,93.75,100.0,32.0
+D_fully_connected,no_activation,26,0,0,0,nan,0.0,nan,nan,nan,0.0
+D_fully_connected,subthreshold,26,0,0,0,nan,0.0,nan,nan,nan,0.0
+D_fully_connected,single_neuron,26,26,7,7,3.125,93.75,31.25,93.75,100.0,32.0
+D_fully_connected,all_neurons,26,26,19,19,1.5625,93.75,31.25,93.75,100.0,32.0

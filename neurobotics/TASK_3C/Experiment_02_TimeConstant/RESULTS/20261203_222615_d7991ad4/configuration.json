@@ -1,0 +1,25 @@
+{
+  "pilot_mode": true,
+  "time_constants": [
+    0.1,
+    0.05,
+    0.15
+  ],
+  "repetitions": 1,
+  "memory_threshold": 1.0,
+  "window_steps": 6,
+  "avoidance_weight": -0.375,
+  "timestep_s": 0.032,
+  "trial_limit_s": 30,
+  "start_translation": [
+    0.007,
+    0.0,
+    0.35
+  ],
+  "start_rotation": [
+    -0.5,
+    0.5,
+    0.5,
+    2.09
+  ]
+}
