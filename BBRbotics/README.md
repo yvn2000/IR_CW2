@@ -1,1 +1,0 @@
-# GBBR – Behaviour-Based Robotics
