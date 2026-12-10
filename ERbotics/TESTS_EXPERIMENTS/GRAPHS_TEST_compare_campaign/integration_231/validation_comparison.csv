@@ -1,0 +1,2 @@
+run,group,seed,architecture,fitness,candidate,generation,individual,training_fitness,success_a,success_b,validation_fitness,mean_progress,min_maze_progress,mean_contact,wrong_turn_rate,mean_success_time
+integration_F5_seed42,integration_F5,42,MLP,F5,0,0,3,-7.144725097594433,0.0,0.0,-8.008236756951792,0.3049030335161076,0.1136548173400053,2.202666666666667,0.3333333333333333,

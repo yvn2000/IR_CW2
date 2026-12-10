@@ -1,0 +1,28 @@
+{
+  "architecture": "MLP",
+  "network": {},
+  "normalizer": {},
+  "fitness": {
+    "variant": "F5",
+    "weights": [
+      100,
+      20,
+      10,
+      10,
+      10,
+      10
+    ],
+    "contact_hit_weight": 0
+  },
+  "ga": {
+    "population_size": 50,
+    "final_generation": 50,
+    "elite": 2,
+    "tournament_size": 3,
+    "seed": 42,
+    "strength": 0.2
+  },
+  "limit": 60,
+  "repetitions": 1,
+  "detail": "sample"
+}

@@ -1,0 +1,19 @@
+{
+  "architecture": "MLP",
+  "network": {},
+  "normalizer": {},
+  "fitness": {
+    "variant": "F4"
+  },
+  "ga": {
+    "population_size": 20,
+    "final_generation": 10,
+    "elite": 1,
+    "tournament_size": 3,
+    "seed": 123,
+    "expected_mutations": 5
+  },
+  "limit": 60,
+  "repetitions": 1,
+  "detail": "sample"
+}

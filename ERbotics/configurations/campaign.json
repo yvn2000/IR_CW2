@@ -1,0 +1,1 @@
+{"experiments":[{"name":"pilot_mlp","config":"pilot.json"}],"max_restarts":2,"watchdog_seconds":180}

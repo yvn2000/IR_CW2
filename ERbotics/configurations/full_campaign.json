@@ -1,0 +1,467 @@
+{
+  "experiments": [
+    {
+      "name": "A_F1_seed42",
+      "config": "A_F1_seed42.json"
+    },
+    {
+      "name": "A_F1_seed42_validation",
+      "validation_of": "A_F1_seed42",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "A_F1_seed123",
+      "config": "A_F1_seed123.json"
+    },
+    {
+      "name": "A_F1_seed123_validation",
+      "validation_of": "A_F1_seed123",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "A_F1_seed456",
+      "config": "A_F1_seed456.json"
+    },
+    {
+      "name": "A_F1_seed456_validation",
+      "validation_of": "A_F1_seed456",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "A_F2_seed42",
+      "config": "A_F2_seed42.json"
+    },
+    {
+      "name": "A_F2_seed42_validation",
+      "validation_of": "A_F2_seed42",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "A_F2_seed123",
+      "config": "A_F2_seed123.json"
+    },
+    {
+      "name": "A_F2_seed123_validation",
+      "validation_of": "A_F2_seed123",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "A_F2_seed456",
+      "config": "A_F2_seed456.json"
+    },
+    {
+      "name": "A_F2_seed456_validation",
+      "validation_of": "A_F2_seed456",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "A_F3_seed42",
+      "config": "A_F3_seed42.json"
+    },
+    {
+      "name": "A_F3_seed42_validation",
+      "validation_of": "A_F3_seed42",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "A_F3_seed123",
+      "config": "A_F3_seed123.json"
+    },
+    {
+      "name": "A_F3_seed123_validation",
+      "validation_of": "A_F3_seed123",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "A_F3_seed456",
+      "config": "A_F3_seed456.json"
+    },
+    {
+      "name": "A_F3_seed456_validation",
+      "validation_of": "A_F3_seed456",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "A_F4_seed42",
+      "config": "A_F4_seed42.json"
+    },
+    {
+      "name": "A_F4_seed42_validation",
+      "validation_of": "A_F4_seed42",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "A_F4_seed123",
+      "config": "A_F4_seed123.json"
+    },
+    {
+      "name": "A_F4_seed123_validation",
+      "validation_of": "A_F4_seed123",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "A_F4_seed456",
+      "config": "A_F4_seed456.json"
+    },
+    {
+      "name": "A_F4_seed456_validation",
+      "validation_of": "A_F4_seed456",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "A_F5_seed42",
+      "config": "A_F5_seed42.json"
+    },
+    {
+      "name": "A_F5_seed42_validation",
+      "validation_of": "A_F5_seed42",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "A_F5_seed123",
+      "config": "A_F5_seed123.json"
+    },
+    {
+      "name": "A_F5_seed123_validation",
+      "validation_of": "A_F5_seed123",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "A_F5_seed456",
+      "config": "A_F5_seed456.json"
+    },
+    {
+      "name": "A_F5_seed456_validation",
+      "validation_of": "A_F5_seed456",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "B_narrow_seed42",
+      "config": "B_narrow_seed42.json"
+    },
+    {
+      "name": "B_narrow_seed42_validation",
+      "validation_of": "B_narrow_seed42",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "B_narrow_seed123",
+      "config": "B_narrow_seed123.json"
+    },
+    {
+      "name": "B_narrow_seed123_validation",
+      "validation_of": "B_narrow_seed123",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "B_gaussian_seed42",
+      "config": "B_gaussian_seed42.json"
+    },
+    {
+      "name": "B_gaussian_seed42_validation",
+      "validation_of": "B_gaussian_seed42",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "B_gaussian_seed123",
+      "config": "B_gaussian_seed123.json"
+    },
+    {
+      "name": "B_gaussian_seed123_validation",
+      "validation_of": "B_gaussian_seed123",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "B_weak_mutation_seed42",
+      "config": "B_weak_mutation_seed42.json"
+    },
+    {
+      "name": "B_weak_mutation_seed42_validation",
+      "validation_of": "B_weak_mutation_seed42",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "B_weak_mutation_seed123",
+      "config": "B_weak_mutation_seed123.json"
+    },
+    {
+      "name": "B_weak_mutation_seed123_validation",
+      "validation_of": "B_weak_mutation_seed123",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "B_strong_mutation_seed42",
+      "config": "B_strong_mutation_seed42.json"
+    },
+    {
+      "name": "B_strong_mutation_seed42_validation",
+      "validation_of": "B_strong_mutation_seed42",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "B_strong_mutation_seed123",
+      "config": "B_strong_mutation_seed123.json"
+    },
+    {
+      "name": "B_strong_mutation_seed123_validation",
+      "validation_of": "B_strong_mutation_seed123",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "B_more_genes_seed42",
+      "config": "B_more_genes_seed42.json"
+    },
+    {
+      "name": "B_more_genes_seed42_validation",
+      "validation_of": "B_more_genes_seed42",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "B_more_genes_seed123",
+      "config": "B_more_genes_seed123.json"
+    },
+    {
+      "name": "B_more_genes_seed123_validation",
+      "validation_of": "B_more_genes_seed123",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "B_uniform_cross_seed42",
+      "config": "B_uniform_cross_seed42.json"
+    },
+    {
+      "name": "B_uniform_cross_seed42_validation",
+      "validation_of": "B_uniform_cross_seed42",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "B_uniform_cross_seed123",
+      "config": "B_uniform_cross_seed123.json"
+    },
+    {
+      "name": "B_uniform_cross_seed123_validation",
+      "validation_of": "B_uniform_cross_seed123",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "B_no_cross_seed42",
+      "config": "B_no_cross_seed42.json"
+    },
+    {
+      "name": "B_no_cross_seed42_validation",
+      "validation_of": "B_no_cross_seed42",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "B_no_cross_seed123",
+      "config": "B_no_cross_seed123.json"
+    },
+    {
+      "name": "B_no_cross_seed123_validation",
+      "validation_of": "B_no_cross_seed123",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "C_DeepMLP_seed42",
+      "config": "C_DeepMLP_seed42.json"
+    },
+    {
+      "name": "C_DeepMLP_seed42_validation",
+      "validation_of": "C_DeepMLP_seed42",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "C_DeepMLP_seed123",
+      "config": "C_DeepMLP_seed123.json"
+    },
+    {
+      "name": "C_DeepMLP_seed123_validation",
+      "validation_of": "C_DeepMLP_seed123",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "C_DeepMLP_seed456",
+      "config": "C_DeepMLP_seed456.json"
+    },
+    {
+      "name": "C_DeepMLP_seed456_validation",
+      "validation_of": "C_DeepMLP_seed456",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "C_RNN_seed42",
+      "config": "C_RNN_seed42.json"
+    },
+    {
+      "name": "C_RNN_seed42_validation",
+      "validation_of": "C_RNN_seed42",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "C_RNN_seed123",
+      "config": "C_RNN_seed123.json"
+    },
+    {
+      "name": "C_RNN_seed123_validation",
+      "validation_of": "C_RNN_seed123",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "C_RNN_seed456",
+      "config": "C_RNN_seed456.json"
+    },
+    {
+      "name": "C_RNN_seed456_validation",
+      "validation_of": "C_RNN_seed456",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "C_CTRNN_seed42",
+      "config": "C_CTRNN_seed42.json"
+    },
+    {
+      "name": "C_CTRNN_seed42_validation",
+      "validation_of": "C_CTRNN_seed42",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "C_CTRNN_seed123",
+      "config": "C_CTRNN_seed123.json"
+    },
+    {
+      "name": "C_CTRNN_seed123_validation",
+      "validation_of": "C_CTRNN_seed123",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "C_CTRNN_seed456",
+      "config": "C_CTRNN_seed456.json"
+    },
+    {
+      "name": "C_CTRNN_seed456_validation",
+      "validation_of": "C_CTRNN_seed456",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "F_MLP_seed42",
+      "config": "F_MLP_seed42.json"
+    },
+    {
+      "name": "F_MLP_seed42_validation",
+      "validation_of": "F_MLP_seed42",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "F_MLP_seed123",
+      "config": "F_MLP_seed123.json"
+    },
+    {
+      "name": "F_MLP_seed123_validation",
+      "validation_of": "F_MLP_seed123",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "F_DeepMLP_seed42",
+      "config": "F_DeepMLP_seed42.json"
+    },
+    {
+      "name": "F_DeepMLP_seed42_validation",
+      "validation_of": "F_DeepMLP_seed42",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "F_DeepMLP_seed123",
+      "config": "F_DeepMLP_seed123.json"
+    },
+    {
+      "name": "F_DeepMLP_seed123_validation",
+      "validation_of": "F_DeepMLP_seed123",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "F_RNN_seed42",
+      "config": "F_RNN_seed42.json"
+    },
+    {
+      "name": "F_RNN_seed42_validation",
+      "validation_of": "F_RNN_seed42",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "F_RNN_seed123",
+      "config": "F_RNN_seed123.json"
+    },
+    {
+      "name": "F_RNN_seed123_validation",
+      "validation_of": "F_RNN_seed123",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "F_CTRNN_seed42",
+      "config": "F_CTRNN_seed42.json"
+    },
+    {
+      "name": "F_CTRNN_seed42_validation",
+      "validation_of": "F_CTRNN_seed42",
+      "count": 3,
+      "repetitions": 3
+    },
+    {
+      "name": "F_CTRNN_seed123",
+      "config": "F_CTRNN_seed123.json"
+    },
+    {
+      "name": "F_CTRNN_seed123_validation",
+      "validation_of": "F_CTRNN_seed123",
+      "count": 3,
+      "repetitions": 3
+    }
+  ],
+  "graphs": true,
+  "compare": true,
+  "max_restarts": 2
+}

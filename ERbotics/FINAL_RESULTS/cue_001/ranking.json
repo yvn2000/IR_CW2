@@ -1,0 +1,1 @@
+[{"candidate": "artificial_cue", "trials": 20, "success_a": 1.0, "success_b": 1.0, "success": 1.0, "clean_a": 1.0, "clean_b": 0.7, "collision_free_success": 0.85, "wrong_turn_rate": 0.0, "timeout_rate": 0.0, "mean_contact": 0.0112, "contact_events": 3, "mean_success_time": 8.8416, "mean_path": 0.894848333996012, "min_clearance": -0.00013938730891948498}]

@@ -1,0 +1,21 @@
+generation,individual,fitness,maze_a,maze_b,success_a,success_b,dual_success,reproduction
+0,0,-9.935644730579359,-9.955428163804621,-9.87629443090357,0.0,0.0,False,
+0,1,-9.692691546729755,-9.692434399471301,-9.692777262482572,0.0,0.0,False,
+0,2,-8.365006262582686,-8.391629082326977,-8.285137803349812,0.0,0.0,False,
+0,3,-11.637907686720471,-12.895914996648541,-7.863885756936266,0.0,0.0,False,
+0,4,-9.629013777238153,-9.63157218689246,-9.62133854827523,0.0,0.0,False,
+1,0,-8.635190110229118,-8.735782345984553,-8.333413402962808,0.0,0.0,False,"{'elite': True, 'parent_a': 2, 'parent_b': None, 'crossed': False, 'selected': 0, 'changed': 0, 'absolute_change': 0.0, 'boundary_repairs': 0}"
+1,1,-15.592614388797843,-9.329807014305166,-17.680216846962068,0.0,0.0,False,"{'elite': False, 'parent_a': 2, 'parent_b': 4, 'crossed': True, 'selected': 5, 'changed': 5, 'absolute_change': 0.8249344851900869, 'boundary_repairs': 0}"
+1,2,-9.391420076200758,-9.488994422538124,-9.098697037188662,0.0,0.0,False,"{'elite': False, 'parent_a': 2, 'parent_b': 4, 'crossed': True, 'selected': 2, 'changed': 2, 'absolute_change': 0.19852034037118488, 'boundary_repairs': 1}"
+1,3,-11.007254939585202,-10.902154714763196,-11.042288347859204,0.0,0.0,False,"{'elite': False, 'parent_a': 2, 'parent_b': 0, 'crossed': True, 'selected': 3, 'changed': 3, 'absolute_change': 0.4160616848419295, 'boundary_repairs': 0}"
+1,4,-9.130114012857845,-8.691926952026225,-9.276176366468384,0.0,0.0,False,"{'elite': False, 'parent_a': 2, 'parent_b': 2, 'crossed': True, 'selected': 5, 'changed': 5, 'absolute_change': 0.5165120755839006, 'boundary_repairs': 1}"
+2,0,-7.731551229877519,-8.331424819849508,-5.931930459961555,0.0,0.0,False,"{'elite': True, 'parent_a': 0, 'parent_b': None, 'crossed': False, 'selected': 0, 'changed': 0, 'absolute_change': 0.0, 'boundary_repairs': 0}"
+2,1,-9.592248971820688,-9.550031610589082,-9.606321425564555,0.0,0.0,False,"{'elite': False, 'parent_a': 4, 'parent_b': 0, 'crossed': True, 'selected': 6, 'changed': 6, 'absolute_change': 1.2448447135904925, 'boundary_repairs': 0}"
+2,2,-10.882660365004071,-10.248877378737065,-11.093921360426405,0.0,0.0,False,"{'elite': False, 'parent_a': 4, 'parent_b': None, 'crossed': False, 'selected': 6, 'changed': 6, 'absolute_change': 1.0636434389963636, 'boundary_repairs': 0}"
+2,3,-8.607614527596478,-8.63086915238988,-8.537850653216275,0.0,0.0,False,"{'elite': False, 'parent_a': 0, 'parent_b': 0, 'crossed': True, 'selected': 1, 'changed': 1, 'absolute_change': 0.04322415976066085, 'boundary_repairs': 1}"
+2,4,-8.32476731814221,-8.410929155283476,-8.066281806718415,0.0,0.0,False,"{'elite': False, 'parent_a': 0, 'parent_b': 0, 'crossed': True, 'selected': 2, 'changed': 2, 'absolute_change': 0.3750550294786599, 'boundary_repairs': 1}"
+3,0,-8.494514537449756,-8.353932466568104,-8.54137522774364,0.0,0.0,False,"{'elite': True, 'parent_a': 0, 'parent_b': None, 'crossed': False, 'selected': 0, 'changed': 0, 'absolute_change': 0.0, 'boundary_repairs': 0}"
+3,1,-8.370701079659575,-11.55518517040926,1.1827511925894827,0.0,0.0,False,"{'elite': False, 'parent_a': 4, 'parent_b': 4, 'crossed': True, 'selected': 3, 'changed': 3, 'absolute_change': 0.5944224459128546, 'boundary_repairs': 0}"
+3,2,-8.272827757877536,-8.539752750565084,-7.4720527798148915,0.0,0.0,False,"{'elite': False, 'parent_a': 0, 'parent_b': 0, 'crossed': True, 'selected': 2, 'changed': 2, 'absolute_change': 0.17146662218160913, 'boundary_repairs': 0}"
+3,3,-9.22479385591966,-8.558914375846859,-9.446753682610593,0.0,0.0,False,"{'elite': False, 'parent_a': 0, 'parent_b': None, 'crossed': False, 'selected': 2, 'changed': 2, 'absolute_change': 0.2849695898994492, 'boundary_repairs': 0}"
+3,4,-9.27603018251062,-9.329665505986668,-9.11512421208248,0.0,0.0,False,"{'elite': False, 'parent_a': 0, 'parent_b': 0, 'crossed': True, 'selected': 4, 'changed': 4, 'absolute_change': 0.8330792462301043, 'boundary_repairs': 0}"

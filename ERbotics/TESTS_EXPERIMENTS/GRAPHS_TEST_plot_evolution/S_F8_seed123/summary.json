@@ -1,0 +1,23 @@
+{
+  "generations": 11,
+  "individuals": 220,
+  "trials": 440,
+  "genome_size": 72,
+  "pca_variance": 0.5108528958990538,
+  "pca_variance_components": [
+    0.3587486094575991,
+    0.1521042864414547
+  ],
+  "initial_diversity": 0.3983238101291789,
+  "final_diversity": 0.14880175497438866,
+  "outcomes": {
+    "success": 157,
+    "wrong_goal": 76,
+    "timeout": 207
+  },
+  "sim_seconds": 15007.424,
+  "evaluation_wall_seconds": 424.3052951998543,
+  "selected_traces": 1,
+  "architecture": "MLP",
+  "best_fitness": 24.530920144706975
+}

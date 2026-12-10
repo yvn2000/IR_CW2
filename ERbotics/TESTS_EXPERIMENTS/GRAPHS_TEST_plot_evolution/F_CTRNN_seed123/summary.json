@@ -1,0 +1,23 @@
+{
+  "generations": 51,
+  "individuals": 2550,
+  "trials": 5100,
+  "genome_size": 102,
+  "pca_variance": 0.5153945310032721,
+  "pca_variance_components": [
+    0.3030448390358016,
+    0.2123496919674705
+  ],
+  "initial_diversity": 0.4015758331523878,
+  "final_diversity": 0.16611534750162327,
+  "outcomes": {
+    "success": 2114,
+    "wrong_goal": 1194,
+    "timeout": 1792
+  },
+  "sim_seconds": 149128.768,
+  "evaluation_wall_seconds": 4246.4382003002975,
+  "selected_traces": 0,
+  "architecture": "CTRNN",
+  "best_fitness": 128.072
+}

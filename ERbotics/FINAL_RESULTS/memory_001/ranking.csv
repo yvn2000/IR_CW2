@@ -1,0 +1,3 @@
+candidate,trials,success_a,success_b,success,clean_a,clean_b,collision_free_success,wrong_turn_rate,timeout_rate,mean_contact,contact_events,mean_success_time,mean_path,min_clearance
+nominal_control,20,1.0,0.8,0.9,1.0,0.6,0.8,0.1,0.0,0.0032,2,8.908444444444447,0.8905835396760355,-0.00026384180595447754
+marker_masked,20,1.0,0.7,0.85,1.0,0.6,0.8,0.15,0.0,0.008,1,8.899764705882353,0.889698139038838,-4.226961693628434e-05

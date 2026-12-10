@@ -1,0 +1,1 @@
+{"architecture":"MLP","ga":{"population_size":5,"final_generation":2,"elite":1,"seed":42},"fitness":{"variant":"F4"},"limit":8,"repetitions":1,"detail":"all"}
