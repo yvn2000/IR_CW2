@@ -1,0 +1,56 @@
+{
+  "eval_id": "20261211_191417",
+  "controllers": {
+    "BBR": "BBR_final",
+    "SNN": "epuck_python_NR",
+    "ER": "ER_final"
+  },
+  "n_trials_per_maze": 1,
+  "eval_seed": 1000,
+  "yaw_jitter_deg": 0.0,
+  "x_jitter_m": 0.0,
+  "trial_limit_s": 60.0,
+  "timestep_ms": 32,
+  "pin_steps": 8,
+  "start_translation": [
+    0.007,
+    0.0,
+    0.35
+  ],
+  "start_rotation": [
+    -0.5,
+    0.5,
+    0.5,
+    2.09
+  ],
+  "mark_positions": {
+    "A": [
+      0.01,
+      -0.1,
+      0.193
+    ],
+    "B": [
+      0.01,
+      -0.0249,
+      0.193
+    ]
+  },
+  "zone_x": 0.36,
+  "corridor_z": [
+    -0.212401,
+    -0.107401
+  ],
+  "branch_x": 0.12,
+  "wheel_limit_rad_s": 6.28,
+  "speed_limit_mps": 0.12874000000000002,
+  "trial_order": "interleaved: for each trial index, maze A then maze B",
+  "controller_sources": {
+    "BBR/BBR_final.py": "b04215c45cc0ff33c64978304748a52d14032415f7676e1f3363aec4833e4ac6",
+    "SNN/epuck_python_NR.py": "25e66eb81f4de280305582d4d74d82bcf4cd4561428a090e97cc877f42d700f3",
+    "ER/ER_final.py": "e983ac8920335371ecc7c31d263591b3fbb87883a291777858198149c74b5208",
+    "ER/genome.json": "4816f6103b328775061b4dabbd6efcc3d610780bf06ef53bfdcf103e917607c7"
+  },
+  "success_definition": "robot reaches |x|>=zone_x inside the corridor z-range on the side that matches the maze (A: left, B: right)",
+  "wrong_turn_definition": "robot reaches |x|>=branch_x inside the corridor on the wrong side (trial ends at once)",
+  "timeout_definition": "neither of the above within trial_limit_s"
+}
