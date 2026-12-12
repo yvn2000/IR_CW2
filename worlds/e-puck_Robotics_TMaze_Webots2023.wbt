@@ -51,7 +51,7 @@ DEF GA Robot {
     }
   ]
   name "Supervisor"
-  controller "<none>"
+  controller "task4_evaluator"
   supervisor TRUE
 }
 DEF OBSTACLE1 Solid {
@@ -226,10 +226,10 @@ DEF OBSTACLE1 Solid {
 }
 DEF Controller E-puck {
   hidden rotation_1 0 1 0 5.9268065754099
-  hidden rotation_2 0 0.9999999999999999 0 3.221106915893789
+  hidden rotation_2 0 1 0 3.221106915893789
   translation 0.007 0 0.35
   rotation -0.5773502691896258 0.5773502691896258 0.5773502691896258 2.09
-  controller "BBR_final"
+  controller "task4_robot"
   emitter_channel 20
   receiver_channel 19
   groundSensorsSlot [
