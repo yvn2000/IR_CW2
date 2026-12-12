@@ -1,0 +1,7 @@
+approach,maze,trial,path,condition
+BBR,A,206,0.8630397263393419,random_heading
+ER,A,222,0.8814670488277485,heading_negative
+NR,A,235,0.8917878023009949,random_heading
+BBR,B,39,0.8455657004302761,left
+ER,B,174,0.8872404107152092,random_heading
+NR,B,221,0.8746871874904633,random_heading
