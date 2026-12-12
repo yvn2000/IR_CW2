@@ -14,7 +14,7 @@ WorldInfo {
   coordinateSystem "NUE"
 }
 Viewpoint {
-  orientation -0.7068836190606519 0.7069419079426086 -0.023424087990351353 3.1849036175344203
+  orientation -0.7068675916165378 0.7069280881591095 -0.024308148714823067 3.186670955144833
   position 0.043483734638712274 1.8188851485012671 -0.11724482081721442
 }
 TexturedBackground {
@@ -51,7 +51,7 @@ DEF GA Robot {
     }
   ]
   name "Supervisor"
-  controller "task4_evaluator"
+  controller "<none>"
   supervisor TRUE
 }
 DEF OBSTACLE1 Solid {
@@ -225,11 +225,9 @@ DEF OBSTACLE1 Solid {
   boundingObject USE BOX1
 }
 DEF Controller E-puck {
-  hidden rotation_1 0 1 0 5.9268065754099
-  hidden rotation_2 0 1 0 3.221106915893789
   translation 0.007 0 0.35
   rotation -0.5773502691896258 0.5773502691896258 0.5773502691896258 2.09
-  controller "task4_robot"
+  controller "BBR_final"
   emitter_channel 20
   receiver_channel 19
   groundSensorsSlot [
