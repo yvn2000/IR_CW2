@@ -86,6 +86,14 @@ The executable controller, evolutionary training and evaluation implementations 
 - Python standard library
 - NumPy
 - Webots-provided Python libraries
+- Scikit-learn for PCA plotting
+
+
+The libraries can be installed using:
+
+```powershell
+python -m pip install numpy scikit-learn
+```
 
 
 ### 2.3 Optional Visualization Libraries
@@ -94,6 +102,14 @@ Experimental plotting scripts use additional libraries for generating graphs and
 
 - Matplotlib
 - Pandas
+
+The libraries can be installed using:
+
+```powershell
+python -m pip install matplotlib pandas
+```
+
+It is highly recommended to install these libraries, just to ensure nothing goes wrong.
 
 ---
 
