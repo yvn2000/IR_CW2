@@ -1,7 +1,9 @@
+
 import numpy as np
 
 
 class ExponentialFilterDecoder:
+    """converts incoming spikes into motor velocities using exponential filtering"""
 
     def __init__(
         self,
@@ -9,6 +11,7 @@ class ExponentialFilterDecoder:
         tau=0.1,
         max_velocity=6.28
     ):
+        """initializes the decoder parameters and exponential decay factor"""
 
         #validate parameters
         if dt <= 0:
@@ -35,6 +38,7 @@ class ExponentialFilterDecoder:
         self.reset()
 
     def step(self, spike):
+        """updates the filtered activation and calculates the corresponding motor velocity"""
 
         #validate incoming spike
         if spike not in (0, 1):
@@ -60,6 +64,7 @@ class ExponentialFilterDecoder:
         return firing_rate, self.activation, velocity
 
     def reset(self):
+        """resets the decoder state so previous spikes no longer influence its output"""
 
         #clear previous filtered activity
         self.activation = 0.0

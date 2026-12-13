@@ -3,6 +3,7 @@ from controller import Robot, Supervisor
 import math
 import time
 
+
 #create robot instance
 #robot = Robot()
 
@@ -11,6 +12,7 @@ robot = Supervisor()
 
 #get simulation timestep
 timestep = int(robot.getBasicTimeStep())
+
 
 #experiment configuration / starting point location and rotation for epuch and black marker
 #robot_translation = [0.007, 0, 0.35]       #expA - regular start
@@ -43,30 +45,33 @@ Lateral displacement magnitude	0.59 mm	0.84 mm
 Successfully stopped	Yes	Yes
 '''
 
+
 marker_visible = False
 marker_rotation = [0, 0, 1, 0]
+
 if marker_visible:
     marker_translation = [0.01, -0.0249, 0.193]
 else:
     marker_translation = [0.01, -0.1, 0.193]
 
+
 #experiment m6 - curved right movement
 robot_translation = [0.007, 0, 0.25]
 robot_rotation = [-0.5, 0.5, 0.5, 2.09]
 
+
 #timing experiment configuration
 test_left_velocity = 0.0
 test_right_velocity = 0.0
+
 test_duration = 0.5
 settling_duration = 1.0
-
-
-
 
 
 #get robot and marker nodes
 robot_node = robot.getSelf()
 marker_node = robot.getFromDef("Mark")
+
 #set marker pose
 marker_node.getField("translation").setSFVec3f(marker_translation)
 marker_node.getField("rotation").setSFRotation(marker_rotation)
@@ -77,13 +82,16 @@ robot_node.getField("translation").setSFVec3f(robot_translation)
 robot_node.getField("rotation").setSFRotation(robot_rotation)
 robot_node.resetPhysics()
 
+
 #proximity sensor normalisation parameters
 proximity_min = 67.19
 proximity_max = 1000.0
 
+
 #normalise proximity sensor reading
 def normalise_proximity(value):
     normalised = (value - proximity_min) / (proximity_max - proximity_min)
+
     return max(0.0, min(1.0, normalised))
 
 
@@ -102,25 +110,30 @@ print("=" * 60)
 '''
 
 
-
-
 #initialise ground sensors
 ground_sensors = []
+
 for i in range(3):
     sensor = robot.getDevice(f"gs{i}")
     sensor.enable(timestep)
+
     ground_sensors.append(sensor)
+
 
 #initialise proximity sensors
 proximity_sensors = []
+
 for i in range(8):
     sensor = robot.getDevice(f"ps{i}")
     sensor.enable(timestep)
+
     proximity_sensors.append(sensor)
+
 
 #initialise wheel motors
 left_motor = robot.getDevice("left wheel motor")
 right_motor = robot.getDevice("right wheel motor")
+
 
 '''
 #inspect motor properties
@@ -136,6 +149,7 @@ for motor in [left_motor, right_motor]:
 print("=" * 60)
 '''
 
+
 #set motors to velocity control mode
 left_motor.setPosition(float("inf"))
 right_motor.setPosition(float("inf"))
@@ -145,8 +159,10 @@ right_motor.setPosition(float("inf"))
 left_motor.setVelocity(0.0)
 right_motor.setVelocity(0.0)
 
+
 #initialise step counter
 step_count = 0
+
 
 #print experiment configuration
 print("Experiment configuration:")
@@ -155,7 +171,6 @@ print(f"Robot rotation: {robot_rotation}")
 print(f"Marker visible: {marker_visible}")
 print(f"Marker translation: {marker_translation}")
 print("=" * 60)
-
 
 
 #initialise simulation and real world timers
@@ -170,7 +185,7 @@ timing_test_complete = False
 #main simulation loop
 while robot.step(timestep) != -1:
 
-     #calculate elapsed simulation time
+    #calculate elapsed simulation time
     elapsed_simulation_time = robot.getTime() - start_simulation_time
 
     #calculate elapsed real world time
@@ -212,16 +227,19 @@ while robot.step(timestep) != -1:
 
     #read ground sensor values
     gs_values = []
+
     for sensor in ground_sensors:
         gs_values.append(sensor.getValue())
 
     #read proximity sensor values
     ps_values = []
+
     for sensor in proximity_sensors:
         ps_values.append(sensor.getValue())
 
     #normalise all proximity readings
     normalised_ps_values = []
+
     for value in ps_values:
         normalised_ps_values.append(normalise_proximity(value))
 
@@ -263,19 +281,23 @@ while robot.step(timestep) != -1:
             f"Marker input: {marker_input:.4f}"
         )
 
-        print(
-            " | ".join(
-                f"ps{i}: {value:.2f}"
-                for i, value in enumerate(ps_values)
-            )
-        )
+        #format the raw proximity readings into a single output line
+        formatted_ps_values = []
+
+        for i, value in enumerate(ps_values):
+            formatted_ps_values.append(f"ps{i}: {value:.2f}")
+
+        print(" | ".join(formatted_ps_values))
 
         #print normalised proximity readings
         print("Normalised proximity:")
-        print(" | ".join(
-            f"ps{i}: {value:.4f}"
-            for i, value in enumerate(normalised_ps_values)
-        ))
+
+        formatted_normalised_ps_values = []
+
+        for i, value in enumerate(normalised_ps_values):
+            formatted_normalised_ps_values.append(f"ps{i}: {value:.4f}")
+
+        print(" | ".join(formatted_normalised_ps_values))
 
         #get robot orientation matrix
         orientation = robot_node.getOrientation()

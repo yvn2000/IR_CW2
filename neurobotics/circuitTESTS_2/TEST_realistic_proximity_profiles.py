@@ -221,6 +221,8 @@ active_indices = (
 #utility functions
 def finite_mean(values):
 
+    """returns the mean of finite values or nan if none exist"""
+
     values = np.asarray(
         values,
         dtype=float
@@ -236,6 +238,8 @@ def finite_mean(values):
 
 
 def finite_max(values):
+
+    """returns the maximum of finite values or nan if none exist"""
 
     values = np.asarray(
         values,
@@ -253,6 +257,8 @@ def finite_max(values):
 
 def direction(value, limit):
 
+    """classifies steering direction using the supplied tolerance"""
+
     if value > limit:
         return 1
 
@@ -263,6 +269,8 @@ def direction(value, limit):
 
 
 def first_latency(condition):
+
+    """returns the time of the first true condition or nan if none occurs"""
 
     indices = np.flatnonzero(condition)
 
@@ -277,6 +285,8 @@ def sustained_latency(
     condition,
     minimum_steps=10
 ):
+
+    """measures when a condition becomes continuously true until the end"""
 
     condition = np.asarray(
         condition,
@@ -301,6 +311,8 @@ def sustained_latency(
 
 def write_csv(path, rows):
 
+    """writes experimental rows to a csv file using the first row as the header"""
+
     with open(path, "w", newline="") as file:
 
         writer = csv.DictWriter(
@@ -317,6 +329,8 @@ def normalize_proximity(
     readings,
     normalization_max
 ):
+
+    """scales raw proximity readings and clips them to the range zero to one"""
 
     return np.clip(
         (
@@ -336,6 +350,8 @@ def generate_sensory_spikes(
     normalization_max,
     phase_name
 ):
+
+    """generates deterministic sensory spikes for a profile and encoder phase arrangement"""
 
     raw = profiles[profile_name]
 
@@ -410,6 +426,8 @@ for profile, maximum, phase in product(
 #create neural connection matrix
 def create_weights(competition_weight):
 
+    """constructs the neural weight matrix for the specified competition weight"""
+
     weights = np.zeros(
         (neuron_count, neuron_count)
     )
@@ -446,6 +464,8 @@ def run_trial(
     phase_name,
     return_trace=False
 ):
+
+    """simulates neural and motor responses and returns measurements with optional traces"""
 
     raw = profiles[profile_name]
 
@@ -1591,6 +1611,8 @@ for row in performance:
 #plotting helpers
 def save_figure(fig, filename):
 
+    """adjusts the figure layout and saves it to the graph directory"""
+
     fig.tight_layout()
 
     fig.savefig(
@@ -1601,6 +1623,8 @@ def save_figure(fig, filename):
 
 
 def plot_metric(ax, metric, ylabel):
+
+    """plots a performance metric across normalization maxima and weight combinations"""
 
     for sensory_weight, competition_weight in product(
         sensory_weights,

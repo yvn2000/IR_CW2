@@ -1,3 +1,4 @@
+
 import numpy as np
 
 from LIF_neuron import LIFNeuron
@@ -17,6 +18,7 @@ class SpikingNeuralNetwork:
     """
 
     def __init__(self, neurons, weights):
+        """initializes the network neurons, synaptic connections and spike state"""
 
         #store network neurons
         self.neurons = list(neurons)
@@ -56,6 +58,7 @@ class SpikingNeuralNetwork:
         self.reset()
 
     def step(self, external_currents, dt, transmission_mask=None):
+        """advances the network by one timestep and returns spikes and membrane potentials"""
 
         #convert external currents into numpy array
         external_currents = np.asarray(
@@ -82,16 +85,17 @@ class SpikingNeuralNetwork:
             )
 
             if transmission_mask.shape != transmitted_spikes.shape:
-
                 raise ValueError(
                     "Transmission mask shape must match spike vector"
                 )
 
+            #modify spike transmission without changing the stored previous spike vector
             transmitted_spikes = (
                 transmitted_spikes * transmission_mask
             )
 
         #calculate synaptic currents
+        #each neuron receives weighted contributions from spikes produced during the previous timestep
         synaptic_currents = self.weights @ transmitted_spikes
 
         #combine external and synaptic currents
@@ -112,6 +116,7 @@ class SpikingNeuralNetwork:
         )
 
         #update all neurons synchronously
+        #all input currents are calculated before updating any individual neuron
         for i, neuron in enumerate(self.neurons):
 
             spike, potential = neuron.step(
@@ -129,6 +134,7 @@ class SpikingNeuralNetwork:
         return current_spikes, membrane_potentials
 
     def reset(self):
+        """clears individual neuron states and stored network spikes"""
 
         #reset all individual neurons
         for neuron in self.neurons:

@@ -1,6 +1,6 @@
 
-
 class LIFNeuron:
+    """implements a leaky integrate-and-fire neuron with threshold-based spiking and membrane potential reset"""
 
     def __init__(
         self,
@@ -9,6 +9,8 @@ class LIFNeuron:
         threshold=1.0,
         reset_potential=0.0
     ):
+        """initializes the neuron parameters and internal state"""
+
         #initialise neuron parameters
         self.tau = tau
         self.resistance = resistance
@@ -20,6 +22,7 @@ class LIFNeuron:
         self.spike = 0
 
     def step(self, input_current, dt):
+        """updates the membrane potential for one timestep and returns the spike and potential before reset"""
 
         #calculate the change in membrane potential
         '''
@@ -55,6 +58,7 @@ class LIFNeuron:
         return self.spike, potential_before_reset
 
     def reset(self):
+        """restores the membrane potential and spike state to their initial values"""
 
         #reset internal neuron state
         self.membrane_potential = self.reset_potential

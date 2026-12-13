@@ -56,6 +56,7 @@ time = np.arange(1, steps + 1) * dt
 
 #calculate theoretical drive firing period
 def calculate_drive_period(current):
+    """calculates the theoretical number of timesteps between drive neuron spikes"""
 
     if resistance * current <= threshold:
         return None
@@ -75,6 +76,7 @@ def calculate_drive_period(current):
 
 #calculate theoretical motor firing properties
 def calculate_theory(current, weight):
+    """predicts motor neuron firing properties and decoded velocity using discrete lif dynamics"""
 
     drive_period = calculate_drive_period(current)
 
@@ -154,6 +156,7 @@ def calculate_theory(current, weight):
 
 #calculate first spike latency
 def first_spike_latency(spikes):
+    """calculates the elapsed time before the first recorded spike"""
 
     indices = np.flatnonzero(spikes)
 
@@ -165,6 +168,7 @@ def first_spike_latency(spikes):
 
 #calculate frequency using interspike intervals
 def isi_frequency(spikes):
+    """estimates firing frequency using the mean interval between consecutive spikes"""
 
     indices = np.flatnonzero(spikes)
 
@@ -178,6 +182,7 @@ def isi_frequency(spikes):
 
 #calculate first crossing of target velocity
 def velocity_latency(velocities, target):
+    """calculates the time required to reach ninety percent of the target velocity"""
 
     if target <= 0:
         return np.nan
@@ -194,6 +199,7 @@ def velocity_latency(velocities, target):
 
 #simulate one tonic drive configuration
 def run_experiment(tonic_current, synaptic_weight):
+    """simulates a tonic drive configuration and compares measured responses against theoretical predictions"""
 
     theory = calculate_theory(
         tonic_current,

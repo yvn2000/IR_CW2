@@ -1,52 +1,231 @@
-import sys, unittest, json
+
+import sys
+import unittest
+import json
 from pathlib import Path
 from dataclasses import replace
 import numpy as np
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from GeneticAlgorithm import GAConfig, GeneticAlgorithm
 
-class Tests(unittest.TestCase):
-    def test_initialization(self):
-        for method in ('uniform','narrow','gaussian'):
-            c=GAConfig(initialization=method)
-            a=GeneticAlgorithm(72,c).initialize()
-            np.testing.assert_array_equal(a,GeneticAlgorithm(72,c).initialize())
-            self.assertEqual(a.shape,(50,72)); self.assertTrue(np.all(np.abs(a)<=1))
-            if method=='narrow': self.assertTrue(np.all(np.abs(a)<=.3))
-    def test_selection(self):
-        ga=GeneticAlgorithm(72)
-        f=np.arange(50)-25
-        counts=np.bincount([ga.select_parent(f) for _ in range(30000)],minlength=50)/30000
-        expected=(np.arange(1,51)/50)**5-(np.arange(50)/50)**5
-        self.assertLess(np.max(np.abs(counts-expected)),.01)
-    def test_mutation(self):
-        for method in ('gaussian','uniform','replacement'):
-            for boundary in ('clip','reflect'):
-                c=GAConfig(mutation=method,boundary=boundary,strength=5,mutation_probability=1)
-                ga=GeneticAlgorithm(72,c); a=np.zeros(72); b,m=ga.mutate(a)
-                self.assertEqual(m['selected'],72); self.assertTrue(np.all(np.abs(b)<=1)); self.assertTrue(np.all(a==0))
-        ga=GeneticAlgorithm(72,GAConfig(mutation_probability=0)); a=np.linspace(-1,1,72)
-        np.testing.assert_allclose(ga.mutate(a)[0],a,atol=1e-15)
-    def test_crossover(self):
-        for method in ('single_point','midpoint','uniform','arithmetic'):
-            ga=GeneticAlgorithm(72,GAConfig(crossover=method)); a=np.ones(72); b=-a; child=ga.cross(a,b)
-            self.assertTrue(np.all(np.abs(child)<=1))
-            if method!='arithmetic': self.assertTrue(np.all(np.abs(child)==1))
-            if method=='midpoint': np.testing.assert_array_equal(child,np.r_[a[:36],b[36:]])
-    def test_elites_and_mutation_only(self):
-        ga=GeneticAlgorithm(72,GAConfig(crossover_probability=0,mutation_probability=1)); p=ga.initialize(); original=p.copy(); f=np.arange(50)
-        child,records=ga.reproduce(p,f)
-        np.testing.assert_array_equal(child[:2],p[[49,48]]); np.testing.assert_array_equal(p,original)
-        self.assertTrue(all(not r['crossed'] and r['selected']==72 for r in records[2:]))
-    def test_resume(self):
-        ga=GeneticAlgorithm(72); p=ga.initialize(); f=np.arange(50); p,_=ga.reproduce(p,f)
-        state=json.loads(json.dumps(ga.state())); other=GeneticAlgorithm(72); other.restore(state)
-        a,r=ga.reproduce(p,f); b,s=other.reproduce(p,f)
-        np.testing.assert_array_equal(a,b); self.assertEqual(r,s)
-    def test_budget(self):
-        ga=GeneticAlgorithm(4,GAConfig(final_generation=1)); p=ga.initialize(); f=np.zeros(50); ga.reproduce(p,f)
-        with self.assertRaises(RuntimeError): ga.reproduce(p,f)
-    def test_statistics(self):
-        s=GeneticAlgorithm.statistics(np.array([[-1.,-1.],[1.,1.]]),[-10,10]); self.assertAlmostEqual(s['diversity'],1); self.assertEqual(s['mean'],0)
 
-if __name__=='__main__': unittest.main()
+class Tests(unittest.TestCase):
+    """validates genetic algorithm operators, reproducibility and population statistics"""
+
+    def test_initialization(self):
+        """checks population initialization methods and reproducibility"""
+
+        for method in ('uniform', 'narrow', 'gaussian'):
+            c = GAConfig(initialization=method)
+
+            a = GeneticAlgorithm(72, c).initialize()
+
+            #identical configurations should generate identical initial populations
+            np.testing.assert_array_equal(
+                a,
+                GeneticAlgorithm(72, c).initialize()
+            )
+
+            #verify the population size, genome length and gene boundaries
+            self.assertEqual(a.shape, (50, 72))
+            self.assertTrue(np.all(np.abs(a) <= 1))
+
+            #narrow initialization should restrict genes to a smaller interval
+            if method == 'narrow':
+                self.assertTrue(np.all(np.abs(a) <= .3))
+
+    def test_selection(self):
+        """compares observed tournament selection frequencies with theoretical probabilities"""
+
+        ga = GeneticAlgorithm(72)
+
+        f = np.arange(50) - 25
+
+        #estimate selection probabilities from repeated parent selection
+        counts = np.bincount(
+            [ga.select_parent(f) for _ in range(30000)],
+            minlength=50
+        ) / 30000
+
+        #calculate theoretical selection probabilities for a tournament of size five
+        expected = (
+            (np.arange(1, 51) / 50) ** 5
+            - (np.arange(50) / 50) ** 5
+        )
+
+        #the maximum difference between observed and expected probabilities must be small
+        self.assertLess(
+            np.max(np.abs(counts - expected)),
+            .01
+        )
+
+    def test_mutation(self):
+        """checks mutation methods, boundary handling and parent preservation"""
+
+        for method in ('gaussian', 'uniform', 'replacement'):
+            for boundary in ('clip', 'reflect'):
+                c = GAConfig(
+                    mutation=method,
+                    boundary=boundary,
+                    strength=5,
+                    mutation_probability=1
+                )
+
+                ga = GeneticAlgorithm(72, c)
+
+                a = np.zeros(72)
+
+                b, m = ga.mutate(a)
+
+                #every gene should be selected when mutation probability is one
+                self.assertEqual(m['selected'], 72)
+
+                #mutated genes must remain within the permitted boundaries
+                self.assertTrue(np.all(np.abs(b) <= 1))
+
+                #mutation must not modify the original parent genome
+                self.assertTrue(np.all(a == 0))
+
+        #a mutation probability of zero should leave the genome unchanged
+        ga = GeneticAlgorithm(
+            72,
+            GAConfig(mutation_probability=0)
+        )
+
+        a = np.linspace(-1, 1, 72)
+
+        np.testing.assert_allclose(
+            ga.mutate(a)[0],
+            a,
+            atol=1e-15
+        )
+
+    def test_crossover(self):
+        """checks offspring generated by each supported crossover method"""
+
+        for method in (
+            'single_point',
+            'midpoint',
+            'uniform',
+            'arithmetic'
+        ):
+            ga = GeneticAlgorithm(
+                72,
+                GAConfig(crossover=method)
+            )
+
+            a = np.ones(72)
+            b = -a
+
+            child = ga.cross(a, b)
+
+            #offspring genes must remain within the permitted boundaries
+            self.assertTrue(np.all(np.abs(child) <= 1))
+
+            #non-arithmetic crossover should inherit unchanged gene values from the parents
+            if method != 'arithmetic':
+                self.assertTrue(np.all(np.abs(child) == 1))
+
+            #midpoint crossover should combine equal halves of the two parents
+            if method == 'midpoint':
+                np.testing.assert_array_equal(
+                    child,
+                    np.r_[a[:36], b[36:]]
+                )
+
+    def test_elites_and_mutation_only(self):
+        """checks elite preservation and reproduction without crossover"""
+
+        ga = GeneticAlgorithm(
+            72,
+            GAConfig(
+                crossover_probability=0,
+                mutation_probability=1
+            )
+        )
+
+        p = ga.initialize()
+        original = p.copy()
+
+        f = np.arange(50)
+
+        child, records = ga.reproduce(p, f)
+
+        #the two highest-fitness individuals should survive unchanged
+        np.testing.assert_array_equal(
+            child[:2],
+            p[[49, 48]]
+        )
+
+        #reproduction must not modify the original population
+        np.testing.assert_array_equal(p, original)
+
+        #all non-elite offspring should undergo mutation without crossover
+        self.assertTrue(all(
+            not r['crossed'] and r['selected'] == 72
+            for r in records[2:]
+        ))
+
+    def test_resume(self):
+        """checks whether restoring a saved algorithm state reproduces identical results"""
+
+        ga = GeneticAlgorithm(72)
+
+        p = ga.initialize()
+        f = np.arange(50)
+
+        p, _ = ga.reproduce(p, f)
+
+        #simulate saving and loading the algorithm state through json
+        state = json.loads(json.dumps(ga.state()))
+
+        other = GeneticAlgorithm(72)
+        other.restore(state)
+
+        #continue reproduction using both the original and restored algorithm states
+        a, r = ga.reproduce(p, f)
+        b, s = other.reproduce(p, f)
+
+        #both populations and reproduction records should match exactly
+        np.testing.assert_array_equal(a, b)
+        self.assertEqual(r, s)
+
+    def test_budget(self):
+        """checks whether reproduction stops at the configured generation limit"""
+
+        ga = GeneticAlgorithm(
+            4,
+            GAConfig(final_generation=1)
+        )
+
+        p = ga.initialize()
+        f = np.zeros(50)
+
+        ga.reproduce(p, f)
+
+        #attempting reproduction beyond the generation limit should raise an error
+        with self.assertRaises(RuntimeError):
+            ga.reproduce(p, f)
+
+    def test_statistics(self):
+        """checks population diversity and mean fitness calculations"""
+
+        s = GeneticAlgorithm.statistics(
+            np.array([
+                [-1., -1.],
+                [1., 1.]
+            ]),
+            [-10, 10]
+        )
+
+        #opposite boundary genomes should produce maximum diversity in this example
+        self.assertAlmostEqual(s['diversity'], 1)
+
+        self.assertEqual(s['mean'], 0)
+
+
+if __name__ == '__main__':
+    unittest.main()

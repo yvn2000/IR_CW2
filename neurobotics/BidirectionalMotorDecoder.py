@@ -1,7 +1,10 @@
+
 from SlidingWindowDecoder import SlidingWindowDecoder
 
 
 class BidirectionalMotorDecoder:
+    """converts forward and reverse motor neuron spikes into signed wheel velocities"""
+
     def __init__(
         self,
         window_steps=10,
@@ -9,6 +12,8 @@ class BidirectionalMotorDecoder:
         reference_frequency=31.25,
         max_velocity=6.28
     ):
+        """initializes independent sliding window decoders for the four motor neurons"""
+
         #store maximum wheel velocity
         self.max_velocity = max_velocity
 
@@ -42,6 +47,8 @@ class BidirectionalMotorDecoder:
         )
 
     def step(self, lf_spike, lr_spike, rf_spike, rr_spike):
+        """decodes motor neuron spikes and returns signed wheel velocities and diagnostic measurements"""
+
         #decode the four motor neuron spikes
         _, lf_rate, lf_activation = self.left_forward.step(lf_spike)
         _, lr_rate, lr_activation = self.left_reverse.step(lr_spike)
@@ -85,6 +92,8 @@ class BidirectionalMotorDecoder:
         return left_velocity, right_velocity, diagnostics
 
     def reset(self):
+        """resets all four motor decoders to remove previously accumulated spike activity"""
+
         #clear the spike history of every motor decoder
         self.left_forward.reset()
         self.left_reverse.reset()

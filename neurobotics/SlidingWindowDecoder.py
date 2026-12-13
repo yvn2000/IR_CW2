@@ -5,6 +5,7 @@ from collections import deque
 #decode binary spikes into a bounded nonnegative motor activation
 #the bidirectional decoder combines two such channels for each wheel
 class SlidingWindowDecoder:
+    """decodes recent binary spike activity into firing rates, normalized activations and motor velocities"""
 
     def __init__(
         self,
@@ -13,6 +14,7 @@ class SlidingWindowDecoder:
         reference_frequency=31.25,
         max_velocity=6.28
     ):
+        """initializes decoder parameters and a fixed-length spike history"""
 
         #store decoder parameters
         self.window_steps = window_steps
@@ -34,6 +36,7 @@ class SlidingWindowDecoder:
         )
 
     def step(self, spike):
+        """updates the spike history and returns the decoded velocity, firing rate and activation"""
 
         #append newest spike and discard oldest spike
         self.spike_history.append(spike)
@@ -62,6 +65,7 @@ class SlidingWindowDecoder:
         return velocity, firing_rate, activation
 
     def reset(self):
+        """clears the accumulated spike history and restores the decoder to its initial state"""
 
         #clear all previous spike activity
         self.spike_history.clear()

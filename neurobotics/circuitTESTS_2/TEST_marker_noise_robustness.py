@@ -152,6 +152,7 @@ random_phases = rng.uniform(
 #utility functions
 def finite_mean(values):
 
+    """calculates the mean of finite values"""
     values = np.asarray(
         values,
         dtype=float
@@ -168,6 +169,7 @@ def finite_mean(values):
 
 def finite_max(values):
 
+    """calculates the maximum of finite values"""
     values = np.asarray(
         values,
         dtype=float
@@ -184,6 +186,7 @@ def finite_max(values):
 
 def write_csv(path, rows):
 
+    """writes experiment records to a csv file"""
     with open(path, "w", newline="") as file:
 
         writer = csv.DictWriter(
@@ -197,6 +200,7 @@ def write_csv(path, rows):
 
 def save_figure(fig, filename):
 
+    """saves a figure in the experiment graph directory"""
     fig.tight_layout()
 
     fig.savefig(
@@ -214,6 +218,7 @@ def apply_noise(
     repetition
 ):
 
+    """applies independent or common sensor noise and measures clipping"""
     steps = len(clean_inputs)
 
     if noise_mode == "independent":
@@ -265,6 +270,7 @@ def encode(
     initial_phases
 ):
 
+    """encodes sensor inputs as deterministic spikes and measures encoding errors"""
     if architecture == "averaged":
 
         encoded_inputs = np.mean(
@@ -351,6 +357,7 @@ def simulate(
     initial_phases
 ):
 
+    """simulates marker neuron activity and validates the neural dynamics"""
     architecture, weight = configurations[
         configuration
     ]
@@ -483,6 +490,7 @@ def simulate(
 #extract validation metrics
 def validation_metrics(trace):
 
+    """extracts validation measurements from a simulation trace"""
     return {
         key: trace[key]
 
@@ -505,6 +513,7 @@ def measure_response(
     end
 ):
 
+    """measures baseline, exposure and recovery activity including delayed sensory input"""
     spikes = trace["output_spikes"]
 
     baseline_count = int(

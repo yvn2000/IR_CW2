@@ -104,6 +104,7 @@ matched_path = script_dir / "turning_comparison_matched.csv"
 
 
 def make_neurons():
+    """creates identical lif neurons for the turning circuit"""
     return [
         LIFNeuron(
             tau=tau,
@@ -116,6 +117,7 @@ def make_neurons():
 
 
 def make_decoder():
+    """creates the bidirectional motor decoder using the configured parameters"""
     return BidirectionalMotorDecoder(
         window_steps=window_steps,
         dt=dt,
@@ -125,6 +127,7 @@ def make_decoder():
 
 
 def make_weights(architecture, direction, wi, we):
+    """constructs the synaptic weight matrix for the selected turning architecture"""
 
     weights = np.zeros(
         (neuron_count, neuron_count),
@@ -167,6 +170,7 @@ def make_weights(architecture, direction, wi, we):
 
 
 def make_configurations():
+    """generates all parameter combinations for each turning architecture"""
 
     configurations = []
 
@@ -199,6 +203,7 @@ def make_configurations():
 
 
 def first_latency(condition):
+    """calculates the time until a condition is first satisfied"""
 
     indices = np.flatnonzero(condition)
 
@@ -209,6 +214,7 @@ def first_latency(condition):
 
 
 def sustained_latency(condition):
+    """calculates the time after which a condition remains continuously satisfied"""
 
     condition = np.asarray(condition, dtype=bool)
 
@@ -224,6 +230,7 @@ def sustained_latency(condition):
 
 
 def finite_stat(values, function):
+    """calculates a statistic using only finite numerical values"""
 
     values = np.asarray(values, dtype=float)
     values = values[np.isfinite(values)]
@@ -235,6 +242,7 @@ def finite_stat(values, function):
 
 
 def safe_sort_value(value):
+    """replaces nonfinite values with infinity for consistent ranking"""
 
     if np.isfinite(value):
         return value
@@ -251,6 +259,7 @@ def run_trial(
     phase_offset,
     return_history=False
 ):
+    """simulates a turning circuit and measures its neural and motor performance"""
 
     neurons = make_neurons()
     decoder = make_decoder()
@@ -796,6 +805,7 @@ def run_trial(
 
 
 def save_csv(path, rows):
+    """exports numerical experiment results to a csv file"""
 
     if not rows:
         return
@@ -812,6 +822,7 @@ def save_csv(path, rows):
 
 
 def summarize_trials(results):
+    """aggregates performance measurements across stimulus phase offsets"""
 
     groups = defaultdict(list)
 
@@ -915,6 +926,7 @@ def summarize_trials(results):
 
 
 def select_matched_configurations(summary):
+    """selects comparable configurations that achieve similar target steering strengths"""
 
     left_rows = [
         row for row in summary
@@ -993,6 +1005,7 @@ def select_matched_configurations(summary):
 
 
 def validate_mirroring(results):
+    """checks whether left and right turning configurations produce mirrored responses"""
 
     lookup = {}
 
@@ -1074,6 +1087,7 @@ def validate_mirroring(results):
 
 
 def save_figure(fig, filename):
+    """saves an experiment figure to the generated graph directory"""
 
     fig.tight_layout()
 
@@ -1085,6 +1099,7 @@ def save_figure(fig, filename):
 
 
 def plot_representative_responses():
+    """plots neural activity and motor responses for representative turning configurations"""
 
     configurations = [
         ("forward_inhibition", 3.25, 1.25, 0.0),
@@ -1190,6 +1205,7 @@ def plot_representative_responses():
 
 
 def plot_movement_capabilities(summary):
+    """compares achievable steering strengths and retained forward movement"""
 
     fig, ax = plt.subplots(figsize=(10, 7))
 
@@ -1232,6 +1248,7 @@ def plot_movement_capabilities(summary):
 def plot_matched_metric(
     matched, metric, ylabel, filename
 ):
+    """compares a selected performance metric across matched turning configurations"""
 
     fig, ax = plt.subplots(figsize=(11, 7))
 
@@ -1271,6 +1288,7 @@ def plot_matched_metric(
 
 
 def plot_latency_comparison(matched):
+    """compares steering onset, settling and recovery latencies"""
 
     fig, axes = plt.subplots(
         1, 3,
@@ -1341,6 +1359,7 @@ def plot_latency_comparison(matched):
 
 
 def plot_neural_activity(matched):
+    """compares motor activation overlap, utilisation and spike counts"""
 
     fig, axes = plt.subplots(
         1, 3,
@@ -1394,6 +1413,7 @@ def plot_neural_activity(matched):
 
 
 def print_results(results, summary, matched):
+    """prints validation measurements, architecture limitations and matched comparisons"""
 
     print("\n" + "=" * 110)
     print("VALIDATION")
@@ -1675,6 +1695,7 @@ def print_results(results, summary, matched):
 
 
 def main():
+    """executes the complete turning architecture experiment and generates its outputs"""
 
     configurations = make_configurations()
 
