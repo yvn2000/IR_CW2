@@ -1,1 +1,0 @@
-{"max_restarts": 2, "watchdog_seconds": 180, "graphs": true, "experiments": [{"name": "recovery_interrupted", "config": "recovery_pilot.json", "test_interrupt_after": 13}, {"name": "recovery_next", "config": "recovery_pilot.json"}]}

@@ -1,3 +1,0 @@
-trial,weight,marker,repetition,outcome,duration_s,path_length_m,min_clearance_m,near_wall_samples,branch_samples,branch_heading_range_deg,branch_heading_rms_deg,branch_min_clearance_m,turn_l,turn_r,memory_active_at_turn,turn_relative_deg,avoid_l,avoid_r
-1,-1.25,0,0,correct_branch,17.792,0.9075505117210347,-0.00020707190977477946,102,116,51.555965211774776,17.699876356393638,-0.00016212365773262544,23,0,0,92.99344366774653,51,83
-2,-1.25,1,0,correct_branch,16.96,0.8941583642487599,-0.0002887728503335671,68,116,53.05489541412888,19.386669498234358,-0.0002358234892278696,0,23,1,-93.76780283060914,65,52

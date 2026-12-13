@@ -1,0 +1,24 @@
+{
+  "generations": 51,
+  "individuals": 2550,
+  "trials": 5100,
+  "genome_size": 72,
+  "pca_variance": 0.48887002822807774,
+  "pca_variance_components": [
+    0.33991453349086076,
+    0.14895549473721698
+  ],
+  "initial_diversity": 0.41052630260616574,
+  "final_diversity": 0.06432056443872108,
+  "outcomes": {
+    "success": 3369,
+    "wrong_goal": 1182,
+    "timeout": 549
+  },
+  "sim_seconds": 76517.12,
+  "evaluation_wall_seconds": 2153.0499721997912,
+  "selected_traces": 0,
+  "architecture": "MLP",
+  "best_fitness": 128.53466666666668
+}
+graphs saved to C:\Users\nadka\Desktop\IntelligentRobotics\WebotsProjects\CW2_test\ERbotics\TESTS_EXPERIMENTS\GRAPHS_TEST_plot_evolution\L_MLP_seed42

@@ -1,1 +1,0 @@
-{"experiments": [{"name": "integration_F5_seed42", "config": "integration_F5_seed42.json"}, {"name": "integration_F5_seed42_validation", "validation_of": "integration_F5_seed42", "count": 3, "repetitions": 3}], "graphs": true, "compare": true, "max_restarts": 2}

@@ -1,0 +1,24 @@
+{
+  "generations": 51,
+  "individuals": 2550,
+  "trials": 5100,
+  "genome_size": 97,
+  "pca_variance": 0.4072035376341333,
+  "pca_variance_components": [
+    0.27192191297426394,
+    0.13528162465986937
+  ],
+  "initial_diversity": 0.40788563900040575,
+  "final_diversity": 0.0741237955430985,
+  "outcomes": {
+    "success": 2462,
+    "wrong_goal": 1590,
+    "timeout": 1048
+  },
+  "sim_seconds": 111520.544,
+  "evaluation_wall_seconds": 3168.602234900667,
+  "selected_traces": 0,
+  "architecture": "RNN",
+  "best_fitness": 121.42266666666667
+}
+graphs saved to C:\Users\nadka\Desktop\IntelligentRobotics\WebotsProjects\CW2_test\ERbotics\TESTS_EXPERIMENTS\GRAPHS_TEST_plot_evolution\L_RNN_seed42

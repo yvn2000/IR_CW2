@@ -1,1 +1,0 @@
-{"architecture": "MLP", "network": {}, "normalizer": {}, "fitness": {"variant": "F5"}, "ga": {"population_size": 5, "final_generation": 1, "elite": 1, "tournament_size": 3, "seed": 42}, "limit": 8, "repetitions": 1, "detail": "sample"}

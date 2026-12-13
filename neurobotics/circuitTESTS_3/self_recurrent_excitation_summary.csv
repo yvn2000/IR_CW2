@@ -1,4 +1,0 @@
-condition,trials,activated_trials,persistent_trials,minimum_persistent_weight,maximum_retention_rate,maximum_retention_duration,maximum_baseline_spikes
-no_activation,22,0,0,nan,0.0,0.0,0
-subthreshold,22,0,0,nan,0.0,0.0,0
-single_spike,22,22,10,3.125,31.25,32.0,0

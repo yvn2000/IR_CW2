@@ -1,0 +1,24 @@
+{
+  "generations": 51,
+  "individuals": 2550,
+  "trials": 5100,
+  "genome_size": 102,
+  "pca_variance": 0.4686326375693626,
+  "pca_variance_components": [
+    0.3575933385032727,
+    0.11103929906608989
+  ],
+  "initial_diversity": 0.4015758331523878,
+  "final_diversity": 0.06922662274337449,
+  "outcomes": {
+    "success": 3011,
+    "wrong_goal": 1660,
+    "timeout": 429
+  },
+  "sim_seconds": 70954.368,
+  "evaluation_wall_seconds": 2045.5339626003115,
+  "selected_traces": 0,
+  "architecture": "CTRNN",
+  "best_fitness": 122.24
+}
+graphs saved to C:\Users\nadka\Desktop\IntelligentRobotics\WebotsProjects\CW2_test\ERbotics\TESTS_EXPERIMENTS\GRAPHS_TEST_plot_evolution\L_CTRNN_seed123
