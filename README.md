@@ -925,7 +925,7 @@ The final controllers are evaluated without further parameter tuning.
 
 ## 11. Acknowledgements and AI Assistance
 
-### 11.1 Coursework and Laboratory Resources
+### 11.1 Coursework and Lab FIles
 
 The supplied Intelligent Robotics Lab4 resources and lecture materials provided the foundation for the simulation environment and relevant controller implementations.
 
